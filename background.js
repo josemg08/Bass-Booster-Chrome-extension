@@ -31,7 +31,8 @@ async function stop(tabId) {
   if (!(await hasOffscreen())) return;
   const reply = await toOffscreen({ type: 'stop', tabId });
   await badge(tabId, false);
-  if (reply?.remaining === 0) await chrome.offscreen.closeDocument();
+  // Closing a tab can stop it twice (tab removed and track ended), so it may be closed already.
+  if (reply?.remaining === 0) await chrome.offscreen.closeDocument().catch(() => {});
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -44,7 +45,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return true;
 });
 
-chrome.tabs.onRemoved.addListener((tabId) => stop(tabId));
+chrome.tabs.onRemoved.addListener((tabId) => stop(tabId).catch(() => {}));
 
 // Chrome clears a tab's badge when it loads a new page; the boost itself keeps running.
 chrome.tabs.onUpdated.addListener(async (tabId, info) => {
