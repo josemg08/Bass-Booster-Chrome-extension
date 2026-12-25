@@ -1,0 +1,15 @@
+@font-face{font-family:'Cormorant Garamond';font-weight:700;src:url(fonts/cormorant-700.woff2)}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(fonts/plex-400.woff2)}
+:root{--panel:#14233a;--line:#38507a;--bone:#e8e2d0;--mist:#8da2c4;--amber:#e3b04b;--ember:#e0674d}
+body{width:208px;margin:0;padding:16px;background:var(--panel);color:var(--bone);font:15px/1.5 'IBM Plex Sans','Segoe UI',sans-serif;text-align:center}
+h1{margin:0;font:700 17px 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+button{font:inherit;cursor:pointer;color:var(--mist);background:none;border:1px solid var(--line)}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:16px;padding:12px;color:var(--bone)}
+#toggle i{width:52px;height:28px;border:1px solid var(--line);border-radius:14px;position:relative}
+#toggle i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mist);transition:left .15s}
+#toggle[aria-checked=true]{border-color:var(--amber)}
+#toggle[aria-checked=true] i::after{left:27px;background:var(--amber)}
+#state{margin:12px 0 0;color:var(--mist)}
+#state.error{color:var(--ember)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
