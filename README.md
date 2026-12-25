@@ -1,6 +1,8 @@
 # Bass Booster
 
-One switch that boosts the bass of the current Chrome tab.
+One switch that boosts the bass of the current Chrome tab, with five levels: Default (+5 dB), High (+10), Very High (+20), Insane (+30) and a Custom slider (0 to 40 dB).
+
+The `main` branch is the version with only the default boost. The pictures show that version.
 
 ![Popup, off and on](images/popup.png)
 
@@ -19,7 +21,7 @@ Needs Chrome 116 or newer. Only one extension can capture a tab, so turn other a
 
 ## Tune
 
-Edit `config.js`, then reload the extension. It sets the boost strength and the frequency.
+Edit `config.js`, then reload the extension. It sets the levels and the frequency.
 
 ## Privacy
 

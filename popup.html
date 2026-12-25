@@ -8,6 +8,13 @@
 <h1>Bass Booster</h1>
 <button id="toggle" role="switch" aria-checked="false"><span>Boost</span><i></i></button>
 <p id="state" role="status">Off</p>
+<div id="levels" role="group" aria-label="Boost level"></div>
+<label id="custom" hidden>
+  <input id="range" type="range" min="0" aria-label="Custom boost in dB">
+  <span class="scale"><span>0</span><span id="max"></span></span>
+  <output id="db"></output>
+</label>
+<script src="config.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

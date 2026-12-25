@@ -12,4 +12,16 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #toggle[aria-checked=true] i::after{left:27px;background:var(--amber)}
 #state{margin:12px 0 0;color:var(--mist)}
 #state.error{color:var(--ember)}
+#levels{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+#levels button{padding:6px 2px;font-size:13px}
+#levels button:last-child{grid-column:1/-1}
+#levels button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+#custom{display:block;margin-top:10px}
+#custom[hidden]{display:none}
+#range{-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer;--fill:0%}
+#range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--amber) var(--fill),var(--line) var(--fill))}
+#range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--amber);border:3px solid var(--panel);outline:1px solid var(--amber)}
+#range:focus-visible{outline:2px solid var(--amber)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--mist)}
+#db{display:block;font-size:22px;font-weight:600;color:var(--amber)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

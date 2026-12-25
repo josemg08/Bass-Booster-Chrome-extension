@@ -18,10 +18,10 @@ async function hasOffscreen() {
 const toOffscreen = (message) => chrome.runtime.sendMessage({ target: 'offscreen', ...message });
 const badge = (tabId, on) => chrome.action.setBadgeText({ tabId, text: on ? 'ON' : '' }).catch(() => {});
 
-async function start(tabId) {
+async function start(tabId, db) {
   await ensureOffscreen();
   const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tabId });
-  const reply = await toOffscreen({ type: 'start', tabId, streamId });
+  const reply = await toOffscreen({ type: 'start', tabId, streamId, db });
   if (!reply?.ok) throw new Error(reply?.error || 'Audio engine did not answer');
   await chrome.action.setBadgeBackgroundColor({ color: '#e3b04b' });
   await badge(tabId, true);
@@ -37,14 +37,14 @@ async function stop(tabId) {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.target !== 'background') return;
   const action = message.type === 'start' ? start : stop;
-  action(message.tabId).then(
+  action(message.tabId, message.db).then(
     () => sendResponse({ ok: true }),
     (error) => { console.warn(error); sendResponse({ ok: false }); },
   );
   return true;
 });
 
-chrome.tabs.onRemoved.addListener(stop);
+chrome.tabs.onRemoved.addListener((tabId) => stop(tabId));
 
 // Chrome clears a tab's badge when it loads a new page; the boost itself keeps running.
 chrome.tabs.onUpdated.addListener(async (tabId, info) => {
